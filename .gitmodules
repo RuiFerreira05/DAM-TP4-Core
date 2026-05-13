@@ -1,0 +1,3 @@
+[submodule "intro-coroutinesV2"]
+	path = intro-coroutinesV2
+	url = git@github.com:RuiFerreira05/intro-coroutinesV2.git
