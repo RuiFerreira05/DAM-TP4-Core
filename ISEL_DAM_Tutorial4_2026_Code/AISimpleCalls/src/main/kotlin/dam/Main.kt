@@ -25,26 +25,69 @@ fun main() = runBlocking {
     // Write system and model
     println("✨ Using: ${assistant.getSystem()} ${assistant.model}\n")
 
-    // Display a welcome message
+    println("Temperature: ${properties.getProperty("TEMPERATURE", "0.7")}")
+    println("Max output tokens: ${properties.getProperty("MAX_TOKENS", "800")}\n")
+
+    // Create sentiment analyzer
+    val sentimentAnalyzer: SentimentAnalyzer = SentimentAnalyzerImpl(assistant)
+
+    // Display a welcome message with mode options
     println("💬 Type your questions and press Enter to chat with the AI.")
+    println("📊 Type 'sentiment:' followed by text to analyze its sentiment.")
+    println("   Example: sentiment: This is a wonderful day!")
     println("💬 Press Ctrl+D (Unix/Mac) or Ctrl+Z (Windows) to exit.\n")
 
     // Main interaction loop
     while (true) {
         println("➖➖➖➖➖➖➖➖➖➖")
         // Ask for question input and read it from the console
-        print("🧠 Your question: ")
+        print("🧠 Your input: ")
         val input = readlnOrNull() ?: break
 
         // If blank input, write a help message and continue to ask for input
         if (input.isBlank()) {
-            println("⚠️ Please enter a question or press Ctrl+D to exit.")
+            println("⚠️ Please enter a question or command, or press Ctrl+D to exit.")
             continue
         }
 
-        // Process input
-        val output = assistant.processInput(input)
-        println("\n🤖 Answer: $output\n\n")
+        // Check if user wants sentiment analysis
+        if (input.lowercase().startsWith("sentiment:")) {
+            val textToAnalyze = input.substring(10).trim()
+
+            if (textToAnalyze.isBlank()) {
+                println("⚠️ Please provide text to analyze after 'sentiment:'")
+                continue
+            }
+
+            try {
+                println("\n📊 Analyzing sentiment...\n")
+                val sentimentResult = sentimentAnalyzer.analyzeSentiment(textToAnalyze)
+
+                // Display the sentiment result
+                val level = SentimentLevel.values().find { it.rating == sentimentResult.rating }
+                    ?: SentimentLevel.NEUTRAL
+
+                println("🎯 Sentiment Analysis Result:")
+                println("   Rating: ${sentimentResult.rating}/7 (${level.description})")
+                println("   Justification: ${sentimentResult.justification}\n")
+
+                // Output as JSON
+                println("📋 JSON Response:")
+                println("""{"rating": ${sentimentResult.rating}, "justification": "${sentimentResult.justification}"}""")
+                println("\n")
+
+            } catch (e: Exception) {
+                println("\n❌ Error analyzing sentiment: ${e.message}\n")
+            }
+        } else {
+            // Regular chat mode
+            try {
+                val output = assistant.processInput(input)
+                println("\n🤖 Answer: $output\n\n")
+            } catch (e: Exception) {
+                println("\n❌ Error processing input: ${e.message}\n")
+            }
+        }
     }
 
     // Bye message

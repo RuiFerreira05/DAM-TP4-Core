@@ -116,6 +116,39 @@ interface AIAssistant {
     }
 
     /**
+     * Builds a structured prompt for sentiment analysis tasks.
+     * This method creates a prompt that instructs the AI to perform sentiment analysis
+     * on the provided text using a 7-point scale.
+     *
+     * @param input The text to analyze for sentiment
+     * @return A formatted prompt string with sentiment analysis instructions
+     */
+    fun buildSentimentAnalysisPrompt(input: String): String {
+        return """
+            You are an expert sentiment analyzer. Your task is to analyze the sentiment of the following text 
+            on a 7-point scale:
+            
+            1 = Very Negative
+            2 = Negative
+            3 = Slightly Negative
+            4 = Neutral
+            5 = Slightly Positive
+            6 = Positive
+            7 = Very Positive
+            
+            Text to analyze: "$input"
+            
+            Respond with a JSON object containing exactly these fields:
+            {
+                "rating": <integer between 1 and 7>,
+                "justification": "<brief explanation of why you chose this rating>"
+            }
+            
+            Return ONLY the JSON object, no additional text.
+            """.trimIndent()
+    }
+
+    /**
      * Calls the Gemini API with an exponential backoff retry mechanism.
      * This method will automatically retry failed requests due to rate limiting (HTTP 429),
      * implementing an exponential backoff strategy to avoid overwhelming the API.

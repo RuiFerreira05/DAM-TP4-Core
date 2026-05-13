@@ -34,8 +34,8 @@ class AIAssistantOpenAIClasses(override val properties: Properties) : AIAssistan
     data class OpenAIRequest(
         val model: String,
         val messages: List<Message>,
-        val temperature: Double = 0.7,    // Controls randomness (0.0 to 2.0)
-        val max_tokens: Int = 800,        // Maximum length of response
+        val temperature: Double = getProperties().getProperty("TEMPERATURE", "0.7").toDouble(),    // Controls randomness (0.0 to 2.0)
+        val max_tokens: Int = getProperties().getProperty("MAX_TOKENS", "800").toInt(),        // Maximum length of response
         val top_p: Double = 1.0,         // Alternative to temperature for nucleus sampling
         val frequency_penalty: Double = 0.0,  // Reduces repetition of token sequences
         val presence_penalty: Double = 0.0    // Reduces repetition of topics

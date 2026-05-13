@@ -49,7 +49,7 @@ class AIAssistantGeminiClasses(override val properties: Properties) : AIAssistan
         val temperature: Double? = getProperties().getProperty("TEMPERATURE", "0.7").toDouble(),      // Default reasonable balance
         val topK: Int? = 40,                 // Limits selection to top K most likely tokens
         val topP: Double? = 0.95,            // Nucleus sampling - covers 95% of probability mass
-        val maxOutputTokens: Int? = getProperties().getProperty("TEMPERATURE", "800").toInt(),     // Controls response length
+        val maxOutputTokens: Int? = getProperties().getProperty("MAX_TOKENS", "800").toInt(),     // Controls response length
         val candidateCount: Int? = 1         // Number of alternative responses to generate
     )
 
