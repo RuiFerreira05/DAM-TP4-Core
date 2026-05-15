@@ -72,7 +72,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         /// Initialize Realtime Database
-        db = Firebase.database
+        db = Firebase.database("https://dam-tp4-910ed-default-rtdb.europe-west1.firebasedatabase.app/")
 
         val messagesRef = db.reference.child(MESSAGES_CHILD)
 
@@ -103,13 +103,13 @@ class MainActivity : AppCompatActivity() {
 
         // When the send button is clicked, send a text message
         binding.sendButton.setOnClickListener {
-            sendMessage(
+            val friendlyMessage = FriendlyMessage(
                 binding.messageEditText.text.toString(),
                 getUserName(),
                 getPhotoUrl(),
                 null /* no image */
             )
-
+            db.reference.child(MESSAGES_CHILD).push().setValue(friendlyMessage)
             binding.messageEditText.setText("")
         }
 
