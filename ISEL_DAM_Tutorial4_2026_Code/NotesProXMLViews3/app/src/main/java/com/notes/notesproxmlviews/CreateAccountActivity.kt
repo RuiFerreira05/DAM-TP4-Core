@@ -62,13 +62,21 @@ class CreateAccountActivity : AppCompatActivity() {
                     changeInProgress(false)
                     if (task.isSuccessful) {
                         // creating acc is done
-                        Utility.showToast(
-                            this@CreateAccountActivity,
-                            "Successfully create account,Check email to verify"
-                        )
-                        firebaseAuth.currentUser!!.sendEmailVerification()
-                        firebaseAuth.signOut()
-                        finish()
+                        firebaseAuth.currentUser!!.sendEmailVerification().addOnCompleteListener { verifyTask ->
+                            if (verifyTask.isSuccessful) {
+                                Utility.showToast(
+                                    this@CreateAccountActivity,
+                                    "Successfully create account,Check email to verify"
+                                )
+                                firebaseAuth.signOut()
+                                finish()
+                            } else {
+                                Utility.showToast(
+                                    this@CreateAccountActivity,
+                                    verifyTask.exception?.localizedMessage ?: "Failed to send verification email"
+                                )
+                            }
+                        }
                     } else {
                         // failure
                         Utility.showToast(

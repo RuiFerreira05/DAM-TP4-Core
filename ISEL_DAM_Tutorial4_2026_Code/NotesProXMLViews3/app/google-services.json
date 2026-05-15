@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "159240283596",
+    "project_id": "dam-tp4-notespro",
+    "storage_bucket": "dam-tp4-notespro.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:159240283596:android:1997460aecfee92f4aa969",
+        "android_client_info": {
+          "package_name": "com.notes.notesproxmlviews"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyASmEcDNOehUX4Eaj9LYKW61Iyumg_cMKs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
